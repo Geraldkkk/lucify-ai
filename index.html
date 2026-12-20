@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Lucify AI football match predictions and paper betting tracker.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<title>Lucify AI Football</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#1a2940;--line:#293b55;--text:#f3f6fb;--muted:#a9b8cc;--gold:#f5c451;--green:#38c78a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2c,#080e18 65%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:auto;padding:16px 0 34px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;letter-spacing:.6px}.logo{width:42px;height:42px;border-radius:13px;background:#24344b;display:grid;place-items:center;color:var(--gold);font-size:23px}.tag{font-size:11px;color:var(--green);border:1px solid #28694f;border-radius:30px;padding:6px 9px}
+h1{font-size:26px;margin:0 0 5px}h2{font-size:17px;margin:0 0 14px}.muted{color:var(--muted)}.small{font-size:12px}.panel{background:rgba(18,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 10px 28px #0003}
+.tabs{display:flex;gap:8px;overflow:auto;margin:18px 0}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:10px 14px;white-space:nowrap}.tab.active{background:var(--gold);color:#172033;border-color:var(--gold);font-weight:750}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}input,select{width:100%;background:#0b1524;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font:inherit;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.btn{border:0;border-radius:12px;padding:13px 15px;background:var(--gold);color:#152033;font-weight:800;font-size:14px;width:100%;margin-top:14px}.btn.secondary{background:#263951;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a2932;color:#ffd9dc}
+.metric{background:var(--panel2);border-radius:13px;padding:13px}.metric b{display:block;font-size:24px;margin-top:5px}.metric span{font-size:11px;color:var(--muted)}
+.resultrow{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.resultrow:last-child{border:0}.pct{font-weight:800;color:var(--gold)}.pill{font-size:11px;padding:4px 8px;border-radius:30px;background:#203c34;color:#8ff0bd}
+.hidden{display:none!important}.match{font-weight:800;font-size:19px;margin:4px 0}.notice{background:#382f1b;color:#f8df9b;border:1px solid #69542a;padding:11px;border-radius:12px;font-size:12px;line-height:1.5}.historyitem{padding:12px 0;border-bottom:1px solid var(--line)}.historyitem:last-child{border:0}
+footer{text-align:center;color:#75869c;font-size:11px;margin:22px 0}
+@media(max-width:390px){.three{grid-template-columns:1fr 1fr}.metric b{font-size:21px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">⚽</div><div>LUCIFY <span style="color:var(--gold)">AI</span><div class="small muted" style="font-weight:500">FOOTBALL INTELLIGENCE</div></div></div><span class="tag">PREDICTIONS</span></header>
+<section><h1>Match analysis</h1><div class="muted small">Estimate match probabilities and compare them with odds.</div></section>
+<nav class="tabs"><button class="tab active" data-tab="analyze">Analyze</button><button class="tab" data-tab="history">History</button><button class="tab" data-tab="about">About</button></nav>
+<section id="analyze">
+<div class="panel">
+<h2>Match details</h2>
+<label>Competition</label><select id="league"><option>Premier League</option><option>Champions League</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Uganda Premier League</option></select>
+<div class="grid"><div><label>Home team</label><input id="home" placeholder="e.g. Arsenal"></div><div><label>Away team</label><input id="away" placeholder="e.g. Chelsea"></div></div>
+<div class="grid"><div><label>Home expected goals (xG)</label><input id="hxg" type="number" min="0" max="5" step=".05" value="1.5"></div><div><label>Away expected goals (xG)</label><input id="axg" type="number" min="0" max="5" step=".05" value="1.1"></div></div>
+<div class="notice" style="margin-top:13px">Enter your researched expected-goals estimates. This first version does not automatically fetch live fixtures, team statistics or BetPawa odds.</div>
+</div>
+<div class="panel"><h2>Optional BetPawa decimal odds</h2><div class="three">
+<div><label>Home win</label><input id="o1" type="number" min="1.01" step=".01" placeholder="2.00"></div>
+<div><label>Draw</label><input id="ox" type="number" min="1.01" step=".01" placeholder="3.40"></div>
+<div><label>Away win</label><input id="o2" type="number" min="1.01" step=".01" placeholder="3.80"></div>
+<div><label>Over 2.5</label><input id="o25" type="number" min="1.01" step=".01" placeholder="1.90"></div>
+<div><label>BTTS Yes</label><input id="obtts" type="number" min="1.01" step=".01" placeholder="1.85"></div>
+<div><label>Paper bankroll (UGX)</label><input id="bankroll" type="number" min="0" step="1000" value="100000"></div>
+</div><button class="btn" id="analyzeBtn">Run Lucify prediction</button></div>
+<div id="output" class="panel hidden" aria-live="polite"></div>
+</section>
+<section id="history" class="hidden"><div class="panel"><h2>Saved analyses</h2><div class="muted small">Saved on this device in this browser.</div><div id="historyList"></div><button class="btn secondary" id="exportBtn">Export history CSV</button><button class="btn danger" id="clearBtn">Clear history</button></div></section>
+<section id="about" class="hidden"><div class="panel"><h2>About Lucify AI</h2><p class="muted">Lucify AI is a football probability estimator and paper-tracking tool. It uses an independent Poisson goals model from manually supplied expected-goals estimates.</p><div class="notice">Predictions are estimates, not guarantees. Football is uncertain. This app does not place bets, connect to your BetPawa account or use real money.</div><p class="muted small">Version 1.0 · Offline-ready app shell · Uganda time zone friendly</p></div></section>
+<footer>Lucify AI · Analyze responsibly · Paper tracking only</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function pois(l,k){let p=Math.exp(-l),s=p;for(let i=1;i<=k;i++){p*=l/i;s+=p}return s}
+function calc(h,a){let cells=[];for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)cells.push({i,j,p:(Math.exp(-h)*Math.pow(h,i)/fact(i))*(Math.exp(-a)*Math.pow(a,j)/fact(j))});let home=cells.filter(x=>x.i>x.j).reduce((s,x)=>s+x.p,0),draw=cells.filter(x=>x.i===x.j).reduce((s,x)=>s+x.p,0),away=Math.max(0,1-home-draw);let under25=cells.filter(x=>x.i+x.j<=2).reduce((s,x)=>s+x.p,0);let btts=1-pois(h,0)-pois(a,0)+pois(h,0)*pois(a,0);return {home,draw,away,over25:1-under25,btts}}
+function fact(n){let x=1;for(let i=2;i<=n;i++)x*=i;return x}
+function pct(x){return (100*x).toFixed(1)+'%'}
+function evaluate(label,p,odds,bank){if(!odds||odds<=1)return `<div class="resultrow"><span>${label}</span><span class="muted">Enter odds to compare</span></div>`;let implied=1/odds,edge=p-implied,stake=edge>=.03?bank*.01:0;return `<div class="resultrow"><span>${label}<div class="small muted">Model ${pct(p)} · Implied ${pct(implied)}</div></span><span style="text-align:right"><b>${edge>=0?'+':''}${(edge*100).toFixed(1)} pp</b><div class="small">${stake?'Paper stake: '+Math.round(stake).toLocaleString()+' UGX':'Pass / no edge'}</div></span></div>`}
+function run(){let home=$('home').value.trim(),away=$('away').value.trim(),h=Number($('hxg').value),a=Number($('axg').value);if(!home||!away){alert('Enter both team names first.');return}if(!Number.isFinite(h)||!Number.isFinite(a)||h<0||a<0||h>5||a>5){alert('Enter expected goals between 0 and 5.');return}let p=calc(h,a),bank=Math.max(0,Number($('bankroll').value)||0),odds={o1:Number($('o1').value),ox:Number($('ox').value),o2:Number($('o2').value),o25:Number($('o25').value),obtts:Number($('obtts').value)};
+let out=$('output');out.classList.remove('hidden');out.innerHTML=`<h2>Lucify prediction</h2><div class="match">${esc(home)} vs ${esc(away)}</div><div class="small muted">${esc($('league').value)} · Model estimates</div><div class="three" style="margin:14px 0"><div class="metric"><span>HOME WIN</span><b>${pct(p.home)}</b></div><div class="metric"><span>DRAW</span><b>${pct(p.draw)}</b></div><div class="metric"><span>AWAY WIN</span><b>${pct(p.away)}</b></div></div><div class="resultrow"><span>Over 2.5 goals</span><b class="pct">${pct(p.over25)}</b></div><div class="resultrow"><span>Both teams to score</span><b class="pct">${pct(p.btts)}</b></div><h2 style="margin-top:18px">Odds value check</h2>${evaluate('Home win',p.home,odds.o1,bank)}${evaluate('Draw',p.draw,odds.ox,bank)}${evaluate('Away win',p.away,odds.o2,bank)}${evaluate('Over 2.5',p.over25,odds.o25,bank)}${evaluate('BTTS Yes',p.btts,odds.obtts,bank)}<div class="notice" style="margin-top:14px">Confidence is not certainty. An edge is only a model-vs-odds difference; it is not proof of a profitable bet. Paper stake is simulated at 1% of the entered bankroll.</div><button class="btn" id="saveBtn">Save this analysis</button>`;
+$('saveBtn').onclick=()=>save({date:new Date().toLocaleString(),league:$('league').value,home,away,h,a,p,odds});out.scrollIntoView({behavior:'smooth',block:'start'});}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getHist(){try{return JSON.parse(localStorage.getItem('lucify_history')||'[]')}catch(e){return []}}
+function save(item){let x=getHist();x.unshift(item);localStorage.setItem('lucify_history',JSON.stringify(x.slice(0,100)));renderHistory();alert('Analysis saved on this phone.')}
+function renderHistory(){let x=getHist();$('historyList').innerHTML=x.length?x.map(v=>`<div class="historyitem"><b>${esc(v.home)} vs ${esc(v.away)}</b><div class="small muted">${esc(v.league)} · ${esc(v.date)}</div><div class="small">Home ${pct(v.p.home)} · Draw ${pct(v.p.draw)} · Away ${pct(v.p.away)}</div></div>`).join(''):'<p class="muted">No saved analyses yet.</p>'}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));b.classList.add('active');['analyze','history','about'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='history')renderHistory()});
+$('analyzeBtn').onclick=run;
+$('clearBtn').onclick=()=>{if(confirm('Delete all saved analyses from this device?')){localStorage.removeItem('lucify_history');renderHistory()}};
+$('exportBtn').onclick=()=>{let rows=[['date','league','home','away','home_xg','away_xg','home_win','draw','away_win','over_2_5','btts']];getHist().forEach(v=>rows.push([v.date,v.league,v.home,v.away,v.h,v.a,v.p.home,v.p.draw,v.p.away,v.p.over25,v.p.btts]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='lucify_history.csv';a.click();URL.revokeObjectURL(a.href)};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
